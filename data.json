@@ -37,6 +37,150 @@
       "name": "Lautaro Navarra",
       "role": "r3",
       "note": ""
+    },
+    {
+      "id": "e9jmg0i",
+      "name": "Jack Winslow",
+      "role": "r4",
+      "note": "009"
+    },
+    {
+      "id": "63l2gn5",
+      "name": "Trevor Colt",
+      "role": "r4",
+      "note": "292"
+    },
+    {
+      "id": "t3yqtg0",
+      "name": "Mike Palmer",
+      "role": "r4",
+      "note": "255"
+    },
+    {
+      "id": "2w4rz6p",
+      "name": "Bijou Boubakar",
+      "role": "r5",
+      "note": "285"
+    },
+    {
+      "id": "55yffd4",
+      "name": "Tyson Derek",
+      "role": "uopn5c1",
+      "note": "213"
+    },
+    {
+      "id": "vb881j9",
+      "name": "Leo Salvador",
+      "role": "uopn5c1",
+      "note": "230"
+    },
+    {
+      "id": "oc82s9e",
+      "name": "Aylin Garcia",
+      "role": "r3",
+      "note": "252"
+    },
+    {
+      "id": "z6jmrkv",
+      "name": "Mat Carteur",
+      "role": "r1",
+      "note": "003"
+    },
+    {
+      "id": "dzsmyfn",
+      "name": "Will Munson",
+      "role": "r1",
+      "note": "202"
+    },
+    {
+      "id": "ho9dlrf",
+      "name": "Nessa Diallo",
+      "role": "r1",
+      "note": "203"
+    },
+    {
+      "id": "dk3qbb8",
+      "name": "Kobe Stone",
+      "role": "r1",
+      "note": "224"
+    },
+    {
+      "id": "rqjblvo",
+      "name": "Cameron Stone",
+      "role": "r1",
+      "note": "223"
+    },
+    {
+      "id": "m3bo18x",
+      "name": "Alexis Woods",
+      "role": "r1",
+      "note": "216"
+    },
+    {
+      "id": "zw1010v",
+      "name": "Frank Ward",
+      "role": "r1",
+      "note": "222"
+    },
+    {
+      "id": "y693n0m",
+      "name": "Alicia Swan",
+      "role": "r1",
+      "note": "225"
+    },
+    {
+      "id": "wjcg7ed",
+      "name": "Moko Bérilla",
+      "role": "r1",
+      "note": "243"
+    },
+    {
+      "id": "8hvsmpu",
+      "name": "Ben Derek",
+      "role": "r1",
+      "note": "290"
+    },
+    {
+      "id": "eume7nr",
+      "name": "Mathis Dubois",
+      "role": "r1",
+      "note": "299"
+    },
+    {
+      "id": "d6djspr",
+      "name": "Ayden Addams",
+      "role": "r2",
+      "note": "263"
+    },
+    {
+      "id": "920mohk",
+      "name": "Azazel Rodriguez-Smith",
+      "role": "r2",
+      "note": "207"
+    },
+    {
+      "id": "fzv8gyi",
+      "name": "249",
+      "role": "r2",
+      "note": "Arthur Coveli"
+    },
+    {
+      "id": "jbqtp1f",
+      "name": "Rafael Valdez",
+      "role": "r2",
+      "note": "287"
+    },
+    {
+      "id": "o2poe30",
+      "name": "Cole Foster",
+      "role": "r2",
+      "note": "245"
+    },
+    {
+      "id": "ey9us5s",
+      "name": "Shana Rivera",
+      "role": "r2",
+      "note": "242"
     }
   ],
   "sessions": [
@@ -46,9 +190,11 @@
       "type": "Entretien",
       "date": "2026-12-03",
       "time": "20:00",
-      "rec": "g57jd6c",
       "place": "",
-      "note": ""
+      "note": "",
+      "recs": [
+        "g57jd6c"
+      ]
     }
   ]
 }
