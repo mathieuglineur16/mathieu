@@ -1,0 +1,31 @@
+{
+  "roles": [
+    {
+      "id": "r1",
+      "name": "Recruteur",
+      "color": "#1F4FD1"
+    },
+    {
+      "id": "r2",
+      "name": "Recruteur en test",
+      "color": "#E8A317"
+    },
+    {
+      "id": "r3",
+      "name": "Responsable recrutement",
+      "color": "#7C3AED"
+    },
+    {
+      "id": "r4",
+      "name": "Instructeur Academy",
+      "color": "#0E8267"
+    },
+    {
+      "id": "r5",
+      "name": "Inactif",
+      "color": "#6B7280"
+    }
+  ],
+  "recruiters": [],
+  "sessions": []
+}
