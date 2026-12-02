@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vespucci – Recrutement</title>
+<meta name="description" content="Planning des entretiens, Police Academy et recruteurs du district de Vespucci.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%230C2B36'/%3E%3Ccircle cx='50' cy='50' r='16' fill='%23E8501F'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --side:#0C2B36; --side-tx:#DDEBE8; --side-mut:#8FB0B7;
+  --bg:#E9F0EE; --surface:#FBFDFC; --line:#C9D7D3;
+  --tx:#0C2B36; --mut:#4F676D;
+  --patrol:#1F4FD1; --patrol-tx:#FFFFFF;
+  --academy:#0E8267; --buoy:#E8501F; --danger:#B3261E; --focus:#1F4FD1;
+  --head:'Big Shoulders Display','Arial Narrow','Roboto Condensed',sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --side:#071217; --bg:#0A1A20; --surface:#11262E; --line:#25414B;
+    --tx:#E4EFEC; --mut:#8FA9B0;
+    --patrol:#6C92FF; --patrol-tx:#08121F;
+    --academy:#3CC9A3; --buoy:#FF7A4D; --danger:#FF8A80; --focus:#9DB8FF;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 'Instrument Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;display:grid;grid-template-columns:232px minmax(0,1fr);min-height:100vh}
+h1,h2,h3{font-family:var(--head);font-weight:800;margin:0;line-height:1}
+button,select,input,textarea{font:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Barre latérale */
+aside{background:var(--side);color:var(--side-tx);padding:28px 18px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:28px}
+.brand h1{font-size:3.2rem;color:#fff;letter-spacing:.005em}
+.brand p{margin:8px 0 0;font-size:.88rem;color:var(--side-mut);max-width:20ch}
+.adm{margin-top:12px;background:none;border:0;padding:0;color:var(--side-mut);text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-size:.88rem}
+.adm:hover{color:#fff}
+nav{display:flex;flex-direction:column;gap:2px}
+nav button{background:none;border:0;border-left:3px solid transparent;color:var(--side-tx);font-weight:600;text-align:left;padding:10px 12px;border-radius:0 6px 6px 0;cursor:pointer}
+nav button:hover{background:rgba(255,255,255,.06)}
+nav button.on{background:rgba(255,255,255,.1);border-left-color:var(--buoy);color:#fff}
+aside :focus-visible{outline-color:#fff}
+.foot{margin-top:auto;font-size:.88rem;color:var(--side-mut);display:grid;gap:2px}
+
+main{padding:28px clamp(16px,3vw,40px) 56px;width:100%;max-width:1260px}
+.sync{margin:22px 0 0;color:var(--mut);font-size:.85rem}
+
+/* Boutons */
+.btn{border:1px solid transparent;background:var(--patrol);color:var(--patrol-tx);font-weight:600;padding:9px 16px;border-radius:6px;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn.ghost{background:transparent;color:var(--tx);border-color:var(--line)}
+.btn.ghost:hover{background:var(--surface)}
+.btn.light{background:#fff;color:#0C2B36}
+.btn.danger{background:transparent;color:var(--danger);border-color:var(--danger)}
+.btn.sm{padding:6px 12px;font-size:.9rem}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+/* Bandeau de gestion */
+.adminbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--academy);border-radius:8px;padding:10px 14px;margin-bottom:22px}
+.adminbar.dirty{border-left-color:var(--buoy)}
+.adminbar b{font-weight:600}
+.adminbar .msg{color:var(--mut);margin-left:10px}
+.adminbar .msg.err{color:var(--danger)}
+
+/* Prochaine session */
+.next{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:32px;align-items:center;background:var(--side);color:#fff;border-radius:8px;padding:26px 30px;margin-bottom:30px}
+.when{display:flex;flex-direction:column;gap:10px}
+.when .day{font:800 1.45rem/1 var(--head);color:#9FC4CC;display:flex;align-items:center;gap:10px}
+.when .time{font:800 clamp(4.2rem,9vw,6.8rem)/.82 var(--head);letter-spacing:-.01em}
+.who{display:grid;gap:2px;color:#D3E4E1;overflow-wrap:anywhere}
+.who b{font-size:1.25rem;color:#fff;font-weight:600}
+.who .count{margin-top:8px;color:#fff;font-weight:600}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--buoy);animation:pulse 2.2s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(232,80,31,.65)}100%{box-shadow:0 0 0 12px rgba(232,80,31,0)}}
+.next.empty{grid-template-columns:minmax(0,1fr) auto}
+.next.empty h2{font-size:2.2rem}
+.next.empty p{margin:8px 0 0;color:#B9D2CF;max-width:48ch}
+
+/* Titres de vue */
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.bar h2{font-size:2rem}
+.wk{display:flex;align-items:center;gap:10px}
+.wk h2{font-size:1.8rem}
+.icon{width:36px;height:36px;border:1px solid var(--line);background:var(--surface);color:var(--tx);border-radius:6px;font-size:1.25rem;line-height:1;cursor:pointer}
+.icon:hover{background:var(--bg)}
+.hint{color:var(--mut);max-width:62ch;margin:-4px 0 20px}
+
+/* Semaine */
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.col{border-left:1px solid var(--line);min-height:250px;display:flex;flex-direction:column}
+.col:first-child{border-left:0}
+.dh{display:flex;align-items:baseline;gap:8px;width:100%;padding:10px 12px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--tx);text-align:left}
+button.dh{cursor:pointer}
+button.dh:hover{background:var(--bg)}
+.dh .dd{font:800 1.9rem/1 var(--head)}
+.dh .dn{color:var(--mut);font-weight:600}
+.dh .plus{margin-left:auto;color:var(--mut);font-size:1.25rem;line-height:1}
+.col.today .dh{background:var(--buoy);color:#fff}
+.col.today .dn,.col.today .plus{color:#fff}
+.cell{padding:8px;display:grid;gap:8px;align-content:start;flex:1}
+.free{margin:8px 4px;color:var(--mut);font-size:.88rem}
+.sess{display:grid;gap:1px;width:100%;text-align:left;border:0;border-left:4px solid var(--patrol);background:color-mix(in srgb,var(--patrol) 11%,var(--surface));color:var(--tx);padding:8px 10px;border-radius:4px;cursor:pointer}
+.sess.ac{border-left-color:var(--academy);background:color-mix(in srgb,var(--academy) 13%,var(--surface))}
+.sess:hover{filter:brightness(.96)}
+.sess .st{font:800 1.55rem/1 var(--head)}
+.sess .sn{font-weight:600;font-size:.9rem}
+.sess .sr,.sess .sp{font-size:.86rem;color:var(--mut);overflow-wrap:anywhere}
+.sess.done{opacity:.5}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;color:var(--mut);font-size:.88rem}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px;background:var(--patrol)}
+.legend span.ac::before{background:var(--academy)}
+
+/* Recruteurs */
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--tx);padding:6px 13px;border-radius:999px;cursor:pointer}
+.chip.on{background:var(--tx);color:var(--bg);border-color:var(--tx)}
+.list{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.rrow{display:grid;grid-template-columns:44px minmax(0,1fr) 210px 150px auto;gap:14px;align-items:center;padding:12px 16px;border-top:1px solid var(--line);border-left:4px solid var(--rc,var(--line))}
+.list.ro .rrow{grid-template-columns:44px minmax(0,1fr) 210px 150px}
+.rrow:first-child{border-top:0}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:800 1.15rem/1 var(--head)}
+.rn{display:grid;min-width:0}
+.rn b{font-weight:600}
+.rn span{color:var(--mut);font-size:.9rem;overflow-wrap:anywhere}
+.rs{color:var(--mut);font-size:.9rem}
+.rtag{font-weight:600}
+.empty-list{padding:28px 20px;color:var(--mut)}
+.empty-list b{display:block;color:var(--tx);font-size:1.05rem;margin-bottom:2px}
+
+/* Suivi */
+.totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--surface);border:1px solid var(--line);border-radius:8px;margin:4px 0 28px}
+.totals>div{padding:16px 20px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.totals>div:first-child{border-left:0}
+.totals b{font:800 clamp(2.6rem,6vw,3.8rem)/.88 var(--head)}
+.totals span{color:var(--mut)}
+h3.sub{font-size:1.6rem;margin:0 0 10px}
+.list+h3.sub{margin-top:30px}
+.trow{display:grid;grid-template-columns:minmax(0,1fr) 100px 90px 80px 150px;gap:14px;align-items:center;padding:12px 16px;border-top:1px solid var(--line);border-left:4px solid var(--rc,var(--line))}
+.trow.thead{background:var(--bg);border-top:0;border-left-color:transparent;color:var(--mut);font-weight:600;font-size:.9rem;padding-top:9px;padding-bottom:9px}
+.trow .nm{display:grid;min-width:0}
+.trow .nm small{color:var(--mut)}
+.trow b{font-weight:600}
+.hrow{display:grid;grid-template-columns:150px 130px 200px minmax(0,1fr);gap:14px;align-items:center;width:100%;text-align:left;background:var(--surface);color:var(--tx);border:0;border-top:1px solid var(--line);border-left:4px solid var(--patrol);padding:10px 16px;cursor:pointer}
+.hrow:first-child{border-top:0}
+.hrow.ac{border-left-color:var(--academy)}
+.hrow:hover{background:var(--bg)}
+.hd{display:grid}
+.hd b{font-weight:600}
+.hd span{color:var(--mut);font-size:.9rem}
+.ht{font-weight:600}
+.hn{color:var(--mut);overflow-wrap:anywhere}
+.chk{display:flex;gap:10px;align-items:center}
+.chk input{width:auto}
+
+/* Rôles */
+.orow{display:grid;grid-template-columns:44px minmax(0,1fr) 120px auto;gap:14px;align-items:center;padding:12px 16px;border-top:1px solid var(--line)}
+.orow:first-child{border-top:0}
+input[type=color]{width:44px;height:38px;padding:3px;cursor:pointer}
+.add{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px;border-top:2px solid var(--line);background:var(--bg)}
+
+/* Champs */
+select,input,textarea{color:var(--tx);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;min-width:0;width:100%}
+.list select,.list input,.list textarea{background:var(--surface)}
+textarea{resize:vertical;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.85rem}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px;max-width:720px}
+.panel+.panel{margin-top:14px}
+.panel h3{font-size:1.5rem;margin-bottom:6px}
+.panel p{margin:0 0 14px;color:var(--mut)}
+.panel ol{margin:0 0 14px;padding-left:20px;color:var(--mut)}
+.panel li{margin-bottom:3px}
+.panel .fld{margin-bottom:12px}
+
+/* Fenêtre */
+dialog{border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--tx);padding:0;width:min(460px,calc(100vw - 24px));max-height:calc(100vh - 24px)}
+dialog[open]{animation:pop .16s ease-out}
+dialog::backdrop{background:rgba(7,18,23,.62)}
+@keyframes pop{from{transform:translateY(8px) scale(.98);opacity:0}to{transform:none;opacity:1}}
+dialog form,dialog .dform{padding:20px;display:grid;gap:12px}
+dialog h3{font-size:1.8rem}
+dialog dl{margin:0;display:grid;gap:10px}
+dialog dt{color:var(--mut);font-size:.88rem}
+dialog dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+.fld{display:grid;gap:4px}
+.fld>span{font-weight:600;font-size:.9rem}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dact{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.dact .sp{flex:1}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+@media (max-width:1000px){
+  .week{grid-template-columns:1fr}
+  .col{border-left:0;border-top:1px solid var(--line);flex-direction:row;min-height:0}
+  .col:first-child{border-top:0}
+  .dh{width:112px;flex:none;border-bottom:0;border-right:1px solid var(--line);flex-direction:column;align-items:flex-start;gap:2px}
+  .dh .plus{margin-left:0}
+  .cell{flex:1;min-width:0}
+}
+@media (max-width:760px){
+  body{display:block;padding-bottom:74px}
+  aside{display:contents}
+  .brand{background:var(--side);padding:18px 16px 16px}
+  .brand h1{font-size:2.4rem}
+  .brand p{max-width:none}
+  .foot{display:none}
+  nav{position:fixed;left:0;right:0;bottom:0;z-index:5;flex-direction:row;background:var(--side);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));border-top:1px solid #1D4350}
+  nav button{flex:1;text-align:center;border-left:0;border-bottom:3px solid transparent;border-radius:6px 6px 0 0;padding:11px 4px;font-size:.88rem}
+  nav button.on{border-bottom-color:var(--buoy)}
+  main{padding-top:20px}
+  .next{grid-template-columns:1fr;gap:18px;padding:22px 20px}
+  .next.empty{grid-template-columns:1fr}
+  .rrow,.list.ro .rrow{grid-template-columns:44px minmax(0,1fr)}
+  .rrow>label,.rrow .rs,.rrow .row,.rrow .rtag{grid-column:1/-1}
+  .orow{grid-template-columns:44px minmax(0,1fr) auto}
+  .orow .rs{grid-column:2/3}
+  .add{grid-template-columns:44px minmax(0,1fr)}
+  .add .btn{grid-column:1/-1}
+  .two{grid-template-columns:1fr}
+  .totals>div{padding:14px 12px}
+  .trow.thead{display:none}
+  .trow{grid-template-columns:1fr 1fr}
+  .trow .nm{grid-column:1/-1}
+  .trow span[data-l]::before{content:attr(data-l) " : ";color:var(--mut);font-weight:400}
+  .hrow{grid-template-columns:1fr 1fr;gap:4px 14px}
+  .hrow .hd{grid-column:1/-1;grid-template-columns:auto auto;justify-content:start;gap:10px}
+  .hrow .hn{grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+<aside>
+  <div class="brand"><h1>Vespucci</h1><p>Recrutement et Police Academy</p><button class="adm" id="adm" onclick="toggleAdmin()"></button></div>
+  <nav id="nav" aria-label="Navigation principale"></nav>
+  <div class="foot" id="foot"></div>
+</aside>
+<main id="app"></main>
+<dialog id="dlg"></dialog>
+
+<script>
+/* ============ Données et configuration ============ */
+const KEY_DRAFT='vsp_draft_v1', KEY_CACHE='vsp_cache_v1', KEY_CFG='vsp_cfg_v1', KEY_ADMIN='vsp_admin_v1';
+const uid=()=>Math.random().toString(36).slice(2,9);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const DEF={roles:[
+  {id:'r1',name:'Recruteur',color:'#1F4FD1'},
+  {id:'r2',name:'Recruteur en test',color:'#E8A317'},
+  {id:'r3',name:'Responsable recrutement',color:'#7C3AED'},
+  {id:'r4',name:'Instructeur Academy',color:'#0E8267'},
+  {id:'r5',name:'Inactif',color:'#6B7280'}],recruiters:[],sessions:[]};
+const valid=d=>!!d&&Array.isArray(d.roles)&&Array.isArray(d.recruiters)&&Array.isArray(d.sessions);
+const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const lsDel=k=>{try{localStorage.removeItem(k)}catch(e){}};
+
+function detectRepo(){
+  const h=location.hostname,m=h.match(/^([^.]+)\.github\.io$/);
+  if(m){const repo=location.pathname.split('/').filter(Boolean)[0]||'';return{owner:m[1],repo}}
+  return{owner:'',repo:''};
+}
+let CFG=Object.assign({owner:'',repo:'',token:''},detectRepo(),lsGet(KEY_CFG)||{});
+if(!CFG.owner||!CFG.repo){const d=detectRepo();CFG.owner=CFG.owner||d.owner;CFG.repo=CFG.repo||d.repo}
+
+let ADMIN=lsGet(KEY_ADMIN)===true;
+let R=valid(lsGet(KEY_CACHE))?lsGet(KEY_CACHE):clone(DEF);     // version publiée
+let S=ADMIN&&valid(lsGet(KEY_DRAFT))?lsGet(KEY_DRAFT):clone(R); // version affichée / en cours de modification
+let syncMsg='Chargement des données…',flashMsg='',flashErr=false,flashTimer=null,busy=false;
+const dirty=()=>JSON.stringify(S)!==JSON.stringify(R);
+function save(){if(ADMIN)lsSet(KEY_DRAFT,S)}
+
+/* ============ Synchronisation avec le dépôt GitHub ============ */
+async function fetchRemote(){
+  const tries=[];
+  if(CFG.owner&&CFG.repo)tries.push({u:`https://api.github.com/repos/${encodeURIComponent(CFG.owner)}/${encodeURIComponent(CFG.repo)}/contents/data.json`,h:{Accept:'application/vnd.github.raw+json'}});
+  tries.push({u:'data.json?t='+Date.now(),h:{}});
+  for(const t of tries){
+    try{const r=await fetch(t.u,{headers:t.h,cache:'no-store'});if(!r.ok)continue;const d=await r.json();if(valid(d))return d}catch(e){}
+  }
+  return null;
+}
+const hhmm=()=>{const d=new Date();return p2(d.getHours())+':'+p2(d.getMinutes())};
+async function sync(){
+  const d=await fetchRemote();
+  if(!d){syncMsg='Connexion impossible : dernière version connue affichée.';if(!dlg.open)render();return}
+  syncMsg='Données à jour à '+hhmm()+'.';
+  const changed=JSON.stringify(d)!==JSON.stringify(R);
+  R=d;lsSet(KEY_CACHE,R);
+  if(!ADMIN){if(changed||JSON.stringify(S)!==JSON.stringify(R))S=clone(R)}
+  else if(!valid(lsGet(KEY_DRAFT)))S=clone(R);
+  if(!dlg.open)render();
+}
+function errText(status){
+  if(status===401)return 'Jeton refusé : vérifiez-le dans l’onglet Publication.';
+  if(status===403)return 'Accès refusé : le jeton doit avoir le droit « Contents : lecture et écriture ».';
+  if(status===404)return 'Dépôt introuvable ou jeton sans accès à ce dépôt.';
+  if(status===409||status===422)return 'Conflit avec une autre publication : réessayez dans un instant.';
+  return 'Échec de la publication (code '+status+').';
+}
+async function publish(){
+  if(!ADMIN||busy)return;
+  if(!CFG.token||!CFG.owner||!CFG.repo){flash('Renseignez d’abord le dépôt et le jeton GitHub.',true);go('data');return}
+  busy=true;render();
+  const api=`https://api.github.com/repos/${encodeURIComponent(CFG.owner)}/${encodeURIComponent(CFG.repo)}/contents/data.json`;
+  const H={Authorization:'Bearer '+CFG.token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};
+  try{
+    let sha;
+    const g=await fetch(api,{headers:H,cache:'no-store'});
+    if(g.ok){sha=(await g.json()).sha}else if(g.status!==404){throw g.status}
+    const content=btoa(unescape(encodeURIComponent(JSON.stringify(S,null,2))));
+    const p=await fetch(api,{method:'PUT',headers:Object.assign({'Content-Type':'application/json'},H),body:JSON.stringify({message:'Mise à jour du planning et des recruteurs',content,sha})});
+    if(!p.ok)throw p.status;
+    R=clone(S);lsSet(KEY_CACHE,R);syncMsg='Données à jour à '+hhmm()+'.';
+    flash('Publié : les recruteurs verront la mise à jour en moins d’une minute.',false);
+  }catch(e){flash(typeof e==='number'?errText(e):'Connexion impossible : vérifiez votre réseau.',true)}
+  busy=false;render();
+}
+function flash(m,err){flashMsg=m;flashErr=!!err;clearTimeout(flashTimer);flashTimer=setTimeout(()=>{flashMsg='';render()},9000)}
+function revert(){
+  if(!dirty())return;
+  if(!confirm('Abandonner les modifications non publiées et revenir à la version publiée ?'))return;
+  S=clone(R);lsDel(KEY_DRAFT);render();
+}
+
+/* ============ Outils ============ */
+let tab='plan',filterRole='all';
+const p2=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const parse=s=>new Date(s+'T12:00');
+function mondayOf(d){const x=new Date(d.getFullYear(),d.getMonth(),d.getDate());const k=(x.getDay()+6)%7;x.setDate(x.getDate()-k);return x}
+let weekStart=mondayOf(new Date());
+
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeCol=c=>/^#[0-9a-f]{6}$/i.test(c||'')?c:'#8A9AA0';
+const role=id=>S.roles.find(r=>r.id===id);
+const rec=id=>S.recruiters.find(r=>r.id===id);
+const cap=s=>s.charAt(0).toUpperCase()+s.slice(1);
+const plural=(n,a,b)=>n+' '+(n>1?b:a);
+function inkOn(hex){const h=safeCol(hex).replace('#','');const r=parseInt(h.slice(0,2),16),g=parseInt(h.slice(2,4),16),b=parseInt(h.slice(4,6),16);return (r*299+g*587+b*114)/1000>150?'#0C2B36':'#FFFFFF'}
+const initials=n=>(String(n).trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('')||'?').toUpperCase();
+const roleOpts=sel=>'<option value="">Sans rôle</option>'+S.roles.map(r=>`<option value="${esc(r.id)}" ${r.id===sel?'selected':''}>${esc(r.name)}</option>`).join('');
+const recOpts=sel=>'<option value="">Non assigné</option>'+S.recruiters.map(r=>`<option value="${esc(r.id)}" ${r.id===sel?'selected':''}>${esc(r.name)}</option>`).join('');
+const sessDate=s=>new Date(s.date+'T'+s.time);
+const todayIso=()=>iso(new Date());
+const aid=id=>String(id).replace(/[^A-Za-z0-9_-]/g,'');
+
+function until(dt){
+  const m=Math.round((dt-Date.now())/60000);
+  if(m<=0)return 'En cours';
+  if(m<60)return 'Dans '+m+' min';
+  const h=Math.floor(m/60),r=m%60;
+  if(h<24)return 'Dans '+h+' h'+(r?' '+p2(r):'');
+  return 'Dans '+plural(Math.floor(h/24),'jour','jours');
+}
+function dayWord(d){
+  const t=new Date();const tm=new Date(t.getFullYear(),t.getMonth(),t.getDate()+1);
+  if(d===iso(t))return 'Aujourd’hui';
+  if(d===iso(tm))return 'Demain';
+  return cap(parse(d).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}));
+}
+
+/* ============ Navigation ============ */
+function renderNav(){
+  const tabs=ADMIN?[['plan','Planning'],['rec','Recruteurs'],['track','Suivi'],['roles','Rôles'],['data','Publication']]:[['plan','Planning'],['rec','Recruteurs'],['track','Suivi']];
+  if(!tabs.some(t=>t[0]===tab))tab='plan';
+  document.getElementById('nav').innerHTML=tabs.map(([k,l])=>`<button class="${k===tab?'on':''}" ${k===tab?'aria-current="page"':''} onclick="go('${k}')">${l}</button>`).join('');
+  document.getElementById('adm').textContent=ADMIN?'Quitter l’espace gestion':'Espace gestion';
+  const up=S.sessions.filter(s=>!s.done&&sessDate(s)>=new Date(Date.now()-3600000)).length;
+  document.getElementById('foot').innerHTML=`<span>${plural(up,'session à venir','sessions à venir')}</span><span>${plural(S.recruiters.length,'recruteur','recruteurs')}</span>`;
+}
+function go(t){tab=t;render();window.scrollTo(0,0)}
+function toggleAdmin(){
+  if(ADMIN){
+    if(dirty()&&!confirm('Des modifications ne sont pas publiées. Elles restent en brouillon sur cet appareil. Quitter l’espace gestion ?'))return;
+    ADMIN=false;lsSet(KEY_ADMIN,false);S=clone(R);
+  }else{
+    ADMIN=true;lsSet(KEY_ADMIN,true);const d=lsGet(KEY_DRAFT);S=valid(d)?d:clone(R);
+  }
+  render();
+}
+function adminBar(){
+  if(!ADMIN)return '';
+  const d=dirty();
+  return `<div class="adminbar ${d?'dirty':''}" role="status"><span><b>${d?'Modifications non publiées':'Espace gestion : tout est publié'}</b>${flashMsg?`<span class="msg ${flashErr?'err':''}">${esc(flashMsg)}</span>`:''}</span>
+    <span class="row">${d?`<button class="btn sm" onclick="publish()" ${busy?'disabled':''}>${busy?'Publication…':'Publier pour tous'}</button><button class="btn ghost sm" onclick="revert()">Annuler les modifications</button>`:''}</span></div>`;
+}
+
+/* ============ Planning ============ */
+function nextPanel(){
+  const list=S.sessions.filter(s=>!s.done&&sessDate(s)>=new Date(Date.now()-3600000)).sort((a,b)=>sessDate(a)-sessDate(b));
+  const n=list[0];
+  if(!n)return `<section class="next empty"><div><h2>Aucune session à venir</h2><p>${ADMIN?'Planifiez un entretien ou une session de Police Academy pour la voir apparaître ici.':'Le prochain entretien ou la prochaine session de Police Academy apparaîtra ici dès qu’elle est planifiée.'}</p></div>${ADMIN?'<button class="btn light" onclick="sessDlg()">Planifier une session</button>':''}</section>`;
+  const r=rec(n.rec);
+  const today=n.date===todayIso();
+  return `<section class="next" aria-label="Prochaine session">
+    <div class="when"><span class="day">${today?'<i class="dot"></i>':''}${esc(dayWord(n.date))}</span><span class="time">${esc(n.time)}</span></div>
+    <div class="who"><b>${esc(n.type)}</b><span>${r?'Avec '+esc(r.name):'Recruteur non assigné'}</span>${n.place?`<span>${esc(n.place)}</span>`:''}${n.note?`<span>${esc(n.note)}</span>`:''}<span class="count">${until(sessDate(n))}</span></div>
+    <button class="btn light" onclick="sessDlg('${aid(n.id)}')">${ADMIN?'Ouvrir la session':'Voir les détails'}</button></section>`;
+}
+function viewPlan(){
+  const end=new Date(weekStart);end.setDate(end.getDate()+6);
+  const fmt=d=>d.toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
+  let cols='';
+  for(let i=0;i<7;i++){
+    const d=new Date(weekStart);d.setDate(d.getDate()+i);const k=iso(d);
+    const list=S.sessions.filter(s=>s.date===k).sort((a,b)=>a.time.localeCompare(b.time));
+    const dn=d.toLocaleDateString('fr-FR',{weekday:'short'});
+    const head=ADMIN
+      ?`<button class="dh" onclick="sessDlg(null,'${k}')" title="Ajouter une session le ${esc(d.toLocaleDateString('fr-FR',{day:'numeric',month:'long'}))}"><span class="dd">${d.getDate()}</span><span class="dn">${esc(dn)}</span><span class="plus" aria-hidden="true">+</span><span class="sr">Ajouter une session</span></button>`
+      :`<div class="dh"><span class="dd">${d.getDate()}</span><span class="dn">${esc(dn)}</span></div>`;
+    cols+=`<div class="col ${k===todayIso()?'today':''}">${head}
+      <div class="cell">${list.length?list.map(s=>{const r=rec(s.rec);return `<button class="sess ${s.type==='Police Academy'?'ac':''} ${s.done?'done':''}" onclick="sessDlg('${aid(s.id)}')">
+        <span class="st">${esc(s.time)}</span><span class="sn">${esc(s.type)}</span><span class="sr">${r?esc(r.name):'Non assigné'}</span>${s.place?`<span class="sp">${esc(s.place)}</span>`:''}${s.note?`<span class="sp">${esc(s.note)}</span>`:''}${s.done?'<span class="sp">Terminée</span>':''}</button>`}).join(''):'<p class="free">Libre</p>'}</div></div>`;
+  }
+  return nextPanel()+`<div class="bar">
+    <div class="wk"><button class="icon" aria-label="Semaine précédente" onclick="shiftWeek(-1)">‹</button>
+    <h2>${esc(fmt(weekStart))} au ${esc(fmt(end))}</h2>
+    <button class="icon" aria-label="Semaine suivante" onclick="shiftWeek(1)">›</button></div>
+    <div class="row"><button class="btn ghost" onclick="thisWeek()">Cette semaine</button>${ADMIN?'<button class="btn" onclick="sessDlg()">Nouvelle session</button>':''}</div></div>
+    <div class="week">${cols}</div>
+    <div class="legend"><span>Entretien</span><span class="ac">Police Academy</span></div>`;
+}
+function shiftWeek(n){weekStart=new Date(weekStart.getFullYear(),weekStart.getMonth(),weekStart.getDate()+7*n);render()}
+function thisWeek(){weekStart=mondayOf(new Date());render()}
+
+function sessDlg(id,date,doneInit){
+  const s=id?S.sessions.find(x=>x.id===id):{type:'Entretien',date:date||todayIso(),time:'20:00',rec:'',place:'',note:'',done:!!doneInit};
+  if(!s)return;
+  if(!ADMIN){
+    const r=rec(s.rec);
+    openDlg(`<div class="dform"><h3>${esc(s.type)}</h3><dl>
+      <div><dt>Date et heure</dt><dd>${esc(dayWord(s.date))} à ${esc(s.time)}</dd></div>
+      <div><dt>Recruteur</dt><dd>${r?esc(r.name):'Non assigné'}</dd></div>
+      ${s.place?`<div><dt>Lieu</dt><dd>${esc(s.place)}</dd></div>`:''}
+      ${s.note?`<div><dt>Note</dt><dd>${esc(s.note)}</dd></div>`:''}
+      ${s.done?'<div><dt>État</dt><dd>Terminée</dd></div>':''}</dl>
+      <div class="dact"><button class="btn ghost" onclick="closeDlg()">Fermer</button></div></div>`);
+    return;
+  }
+  openDlg(`<form onsubmit="saveSess(event,'${id?aid(id):''}')">
+    <h3>${id?'Modifier la session':'Nouvelle session'}</h3>
+    <label class="fld"><span>Type</span><select name="type"><option ${s.type==='Entretien'?'selected':''}>Entretien</option><option ${s.type==='Police Academy'?'selected':''}>Police Academy</option></select></label>
+    <div class="two"><label class="fld"><span>Date</span><input type="date" name="date" value="${esc(s.date)}" required></label>
+    <label class="fld"><span>Heure</span><input type="time" name="time" value="${esc(s.time)}" required></label></div>
+    <label class="fld"><span>Recruteur</span><select name="rec">${recOpts(s.rec)}</select></label>
+    <label class="fld"><span>Lieu</span><input name="place" value="${esc(s.place)}" placeholder="Poste de Vespucci"></label>
+    <label class="fld"><span>Note ou candidat</span><input name="note" value="${esc(s.note)}"></label>
+    <label class="chk"><input type="checkbox" name="done" ${s.done?'checked':''}><span>Session effectuée (elle apparaît dans le Suivi)</span></label>
+    <div class="dact"><button class="btn" type="submit">Enregistrer</button><button class="btn ghost" type="button" onclick="closeDlg()">Annuler</button>
+    ${id?`<span class="sp"></span><button class="btn danger" type="button" onclick="delSess('${aid(id)}')">Supprimer</button>`:''}</div></form>`);
+}
+function saveSess(e,id){
+  e.preventDefault();if(!ADMIN)return;const f=new FormData(e.target);
+  const d={type:f.get('type'),date:f.get('date'),time:f.get('time'),rec:f.get('rec'),place:String(f.get('place')).trim(),note:String(f.get('note')).trim(),done:f.get('done')==='on'};
+  if(id){Object.assign(S.sessions.find(x=>x.id===id),d)}else{S.sessions.push(Object.assign({id:uid()},d))}
+  weekStart=mondayOf(parse(d.date));save();closeDlg();render();
+}
+function delSess(id){if(!ADMIN||!confirm('Supprimer cette session ?'))return;S.sessions=S.sessions.filter(x=>x.id!==id);save();closeDlg();render()}
+
+/* ============ Recruteurs ============ */
+function viewRec(){
+  const count=id=>S.recruiters.filter(r=>r.role===id).length;
+  const chips=`<div class="chips" role="group" aria-label="Filtrer par rôle"><button class="chip ${filterRole==='all'?'on':''}" onclick="setFilter('all')">Tous (${S.recruiters.length})</button>`+
+    S.roles.map(r=>`<button class="chip ${filterRole===r.id?'on':''}" onclick="setFilter('${aid(r.id)}')">${esc(r.name)} (${count(r.id)})</button>`).join('')+
+    (S.recruiters.some(r=>!role(r.role))?`<button class="chip ${filterRole==='none'?'on':''}" onclick="setFilter('none')">Sans rôle (${S.recruiters.filter(r=>!role(r.role)).length})</button>`:'')+`</div>`;
+  let list=S.recruiters.filter(r=>filterRole==='all'||(filterRole==='none'?!role(r.role):r.role===filterRole));
+  list=list.slice().sort((a,b)=>a.name.localeCompare(b.name,'fr'));
+  const up=id=>S.sessions.filter(s=>s.rec===id&&!s.done&&s.date>=todayIso()).length;
+  const rows=list.map(r=>{const ro=role(r.role);const c=safeCol(ro?ro.color:'');
+    const roleCell=ADMIN?`<label><span class="sr">Rôle de ${esc(r.name)}</span><select onchange="setRole('${aid(r.id)}',this.value)">${roleOpts(r.role)}</select></label>`:`<span class="rtag">${ro?esc(ro.name):'Sans rôle'}</span>`;
+    return `<div class="rrow" style="--rc:${c}">
+      <span class="av" style="background:${c};color:${inkOn(c)}">${esc(initials(r.name))}</span>
+      <div class="rn"><b>${esc(r.name)}</b><span>${esc(r.note)||'Aucune note'}</span></div>
+      ${roleCell}
+      <span class="rs">${plural(up(r.id),'session à venir','sessions à venir')}</span>
+      ${ADMIN?`<div class="row"><button class="btn ghost sm" onclick="recDlg('${aid(r.id)}')">Modifier</button></div>`:''}</div>`}).join('');
+  const empty=S.recruiters.length?`<div class="empty-list"><b>Aucun recruteur avec ce rôle</b>Changez de filtre pour voir les autres agents.</div>`
+    :`<div class="empty-list"><b>Aucun recruteur pour l’instant</b>${ADMIN?'Ajoutez le premier pour lui assigner un rôle et des sessions.':'La liste sera affichée ici dès que les responsables l’auront remplie.'}</div>`;
+  return `<div class="bar"><h2>Recruteurs</h2>${ADMIN?'<button class="btn" onclick="recDlg()">Ajouter un recruteur</button>':''}</div>`+
+    (ADMIN?`<p class="hint">Changez le rôle d’un agent depuis sa ligne, par exemple de « Recruteur en test » à « Recruteur ».</p>`:'')+chips+
+    `<div class="list ${ADMIN?'':'ro'}">${rows||empty}</div>`;
+}
+function setFilter(f){filterRole=f;render()}
+function setRole(id,v){if(!ADMIN)return;rec(id).role=v;save();render()}
+function recDlg(id){
+  if(!ADMIN)return;
+  const r=id?rec(id):{name:'',role:S.roles[0]?S.roles[0].id:'',note:''};
+  if(!r)return;
+  openDlg(`<form onsubmit="saveRec(event,'${id?aid(id):''}')">
+    <h3>${id?'Modifier le recruteur':'Nouveau recruteur'}</h3>
+    <label class="fld"><span>Nom RP</span><input name="name" value="${esc(r.name)}" required placeholder="Jack Miller"></label>
+    <label class="fld"><span>Rôle</span><select name="role">${roleOpts(r.role)}</select></label>
+    <label class="fld"><span>Note</span><input name="note" value="${esc(r.note)}" placeholder="Matricule, disponibilités…"></label>
+    <div class="dact"><button class="btn" type="submit">Enregistrer</button><button class="btn ghost" type="button" onclick="closeDlg()">Annuler</button>
+    ${id?`<span class="sp"></span><button class="btn danger" type="button" onclick="delRec('${aid(id)}')">Supprimer</button>`:''}</div></form>`);
+}
+function saveRec(e,id){
+  e.preventDefault();if(!ADMIN)return;const f=new FormData(e.target);
+  const d={name:String(f.get('name')).trim(),role:f.get('role'),note:String(f.get('note')).trim()};
+  if(!d.name)return;
+  if(id){Object.assign(rec(id),d)}else{S.recruiters.push(Object.assign({id:uid()},d))}
+  save();closeDlg();render();
+}
+function delRec(id){
+  if(!ADMIN||!confirm('Supprimer ce recruteur ? Ses sessions resteront au planning, sans recruteur assigné.'))return;
+  S.recruiters=S.recruiters.filter(r=>r.id!==id);S.sessions.forEach(s=>{if(s.rec===id)s.rec=''});save();closeDlg();render();
+}
+
+/* ============ Suivi des sessions ============ */
+let trackPeriod='30',trackType='all',histLimit=30;
+const TYPES=[['all','Tout'],['Entretien','Entretiens'],['Police Academy','Police Academy']];
+const PERIODS=[['7','7 jours'],['30','30 jours'],['all','Tout l’historique']];
+function viewTrack(){
+  const cut=trackPeriod==='all'?'0000-00-00':iso(new Date(Date.now()-Number(trackPeriod)*86400000));
+  const done=S.sessions.filter(s=>s.done&&s.date>=cut&&(trackType==='all'||s.type===trackType));
+  const nE=done.filter(s=>s.type==='Entretien').length;
+  const nA=done.length-nE;
+  const per={};
+  done.forEach(s=>{
+    const k=s.rec&&rec(s.rec)?s.rec:'';
+    const o=per[k]||(per[k]={e:0,a:0,last:''});
+    if(s.type==='Entretien')o.e++;else o.a++;
+    const stamp=s.date+'T'+s.time;if(stamp>o.last)o.last=stamp;
+  });
+  const keys=S.recruiters.map(r=>r.id);if(per['']&&!keys.includes(''))keys.push('');
+  const rows=keys.map(k=>{
+    const o=per[k]||{e:0,a:0,last:''};const r=k?rec(k):null;const ro=r?role(r.role):null;const c=safeCol(ro?ro.color:'');
+    return{k,name:r?r.name:'Sans recruteur assigné',role:ro?ro.name:'',c,e:o.e,a:o.a,t:o.e+o.a,last:o.last};
+  }).sort((x,y)=>y.t-x.t||x.name.localeCompare(y.name,'fr'));
+  const fmtD=s=>s?parse(s.slice(0,10)).toLocaleDateString('fr-FR',{day:'numeric',month:'short'}):'Aucune';
+  const chips=(arr,cur,fn,label)=>`<div class="chips" role="group" aria-label="${label}">`+arr.map(([k,l])=>`<button class="chip ${cur===k?'on':''}" onclick="${fn}('${k}')">${esc(l)}</button>`).join('')+`</div>`;
+  const hist=done.slice().sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time));
+  const shown=hist.slice(0,histLimit);
+  const histRows=shown.map(s=>{const r=rec(s.rec);
+    return `<button class="hrow ${s.type==='Police Academy'?'ac':''}" onclick="sessDlg('${aid(s.id)}')">
+      <span class="hd"><b>${esc(parse(s.date).toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'}))}</b><span>${esc(s.time)}</span></span>
+      <span class="ht">${esc(s.type)}</span>
+      <span class="hr">${r?esc(r.name):'Non assigné'}</span>
+      <span class="hn">${esc([s.place,s.note].filter(Boolean).join(' – '))}</span></button>`}).join('');
+  const emptyMsg=ADMIN?'Cochez « Session effectuée » dans une session du planning, ou ajoutez une session déjà faite avec le bouton ci-dessus.':'Les sessions apparaissent ici une fois marquées comme effectuées par les responsables.';
+  return `<div class="bar"><h2>Suivi des sessions</h2>${ADMIN?'<button class="btn" onclick="sessDlg(null,todayIso(),true)">Ajouter une session effectuée</button>':''}</div>
+    ${chips(PERIODS,trackPeriod,'setPeriod','Période')}
+    ${chips(TYPES,trackType,'setTrackType','Type de session')}
+    <div class="totals"><div><b>${done.length}</b><span>${done.length>1?'sessions effectuées':'session effectuée'}</span></div>
+    <div><b>${nE}</b><span>${nE>1?'entretiens':'entretien'}</span></div>
+    <div><b>${nA}</b><span>Police Academy</span></div></div>
+    <h3 class="sub">Par recruteur</h3>
+    <div class="list">${rows.length?`<div class="trow thead"><span>Recruteur</span><span>Entretiens</span><span>Academy</span><span>Total</span><span>Dernière session</span></div>`+
+      rows.map(r=>`<div class="trow" style="--rc:${r.c}"><span class="nm"><b>${esc(r.name)}</b>${r.role?`<small>${esc(r.role)}</small>`:''}</span><span data-l="Entretiens">${r.e}</span><span data-l="Academy">${r.a}</span><span data-l="Total"><b>${r.t}</b></span><span data-l="Dernière session">${esc(fmtD(r.last))}</span></div>`).join('')
+      :`<div class="empty-list"><b>Aucun recruteur enregistré</b>Ajoutez des recruteurs pour suivre leur activité.</div>`}</div>
+    <h3 class="sub">Historique</h3>
+    <div class="list">${shown.length?histRows:`<div class="empty-list"><b>Aucune session effectuée sur cette période</b>${esc(emptyMsg)}</div>`}</div>
+    ${hist.length>histLimit?`<div class="row" style="margin-top:12px"><button class="btn ghost" onclick="histLimit+=30;render()">Afficher plus (${hist.length-histLimit} restantes)</button></div>`:''}`;
+}
+function setPeriod(p){trackPeriod=p;histLimit=30;render()}
+function setTrackType(t){trackType=t;histLimit=30;render()}
+
+/* ============ Rôles ============ */
+function viewRoles(){
+  const rows=S.roles.map(r=>`<div class="orow">
+    <input type="color" value="${esc(safeCol(r.color))}" aria-label="Couleur du rôle ${esc(r.name)}" onchange="roleEdit('${aid(r.id)}','color',this.value)">
+    <input value="${esc(r.name)}" aria-label="Nom du rôle" onchange="roleEdit('${aid(r.id)}','name',this.value)">
+    <span class="rs">${plural(S.recruiters.filter(x=>x.role===r.id).length,'agent','agents')}</span>
+    <button class="btn danger sm" onclick="delRole('${aid(r.id)}')">Supprimer</button></div>`).join('');
+  return `<div class="bar"><h2>Rôles</h2></div>
+    <p class="hint">Renommez, recolorez ou créez vos rôles. Ils s’appliquent ensuite aux agents dans l’onglet Recruteurs.</p>
+    <div class="list">${rows}
+    <form class="add" onsubmit="addRole(event)"><input type="color" name="color" value="#0EA5E9" aria-label="Couleur du nouveau rôle"><input name="name" placeholder="Nom du nouveau rôle" aria-label="Nom du nouveau rôle" required><button class="btn" type="submit">Ajouter le rôle</button></form></div>`;
+}
+function roleEdit(id,k,v){if(!ADMIN)return;if(k==='name'){v=v.trim();if(!v){render();return}}role(id)[k]=v;save();render()}
+function addRole(e){e.preventDefault();if(!ADMIN)return;const f=new FormData(e.target);const n=String(f.get('name')).trim();if(!n)return;S.roles.push({id:uid(),name:n,color:f.get('color')});save();render()}
+function delRole(id){
+  if(!ADMIN||!confirm('Supprimer ce rôle ? Les agents concernés passeront « sans rôle ».'))return;
+  S.roles=S.roles.filter(r=>r.id!==id);S.recruiters.forEach(r=>{if(r.role===id)r.role=''});if(filterRole===id)filterRole='all';save();render();
+}
+
+/* ============ Publication ============ */
+function viewData(){
+  const ready=CFG.token&&CFG.owner&&CFG.repo;
+  return `<div class="bar"><h2>Publication</h2></div>
+  <div class="panel"><h3>Publier pour tous les recruteurs</h3>
+    <p>${dirty()?'Vous avez des modifications que les recruteurs ne voient pas encore.':'La version publiée est identique à la vôtre.'} Après une publication, le site se met à jour chez tout le monde en moins d’une minute, sans rien envoyer à personne.</p>
+    <div class="row"><button class="btn" onclick="publish()" ${busy||!dirty()?'disabled':''}>${busy?'Publication…':'Publier pour tous'}</button>
+    <button class="btn ghost" onclick="dl()">Télécharger data.json</button>
+    ${dirty()?'<button class="btn ghost" onclick="revert()">Annuler les modifications</button>':''}</div>
+    ${ready?'':'<p style="margin:12px 0 0">Pour publier en un clic, renseignez d’abord la connexion GitHub ci-dessous. Sans elle, téléchargez data.json et remplacez-le sur GitHub.</p>'}
+  </div>
+  <div class="panel"><h3>Connexion GitHub</h3>
+    <p>Ces informations restent dans ce navigateur. Ne les partagez avec personne.</p>
+    <ol><li>Sur GitHub : Settings, Developer settings, Personal access tokens, Fine-grained tokens, Generate new token.</li>
+    <li>Repository access : Only select repositories, puis choisissez ce dépôt.</li>
+    <li>Permissions, Repository permissions : Contents en Read and write.</li>
+    <li>Copiez le jeton généré dans le champ ci-dessous.</li></ol>
+    <form onsubmit="saveCfg(event)">
+      <div class="two"><label class="fld"><span>Compte GitHub</span><input name="owner" value="${esc(CFG.owner)}" required autocomplete="off"></label>
+      <label class="fld"><span>Nom du dépôt</span><input name="repo" value="${esc(CFG.repo)}" required autocomplete="off"></label></div>
+      <label class="fld"><span>Jeton d’accès</span><input name="token" type="password" value="${esc(CFG.token)}" autocomplete="off" placeholder="github_pat_…"></label>
+      <div class="row"><button class="btn ghost" type="submit">Enregistrer la connexion</button>${CFG.token?'<button class="btn danger" type="button" onclick="forgetToken()">Oublier le jeton</button>':''}</div></form></div>
+  <div class="panel"><h3>Importer des données</h3>
+    <p>Reprenez une ancienne sauvegarde ou copiez vos données vers un autre appareil.</p>
+    <div class="row"><button class="btn ghost" onclick="document.getElementById('file').click()">Importer un fichier</button>
+    <input id="file" type="file" accept=".json,application/json" class="sr" onchange="impFile(this)"></div>
+    <textarea id="dta" rows="5" style="margin-top:12px" aria-label="Contenu d’une sauvegarde" placeholder="Collez ici une sauvegarde puis cliquez sur Importer le texte."></textarea>
+    <div class="row" style="margin-top:10px"><button class="btn ghost" onclick="expTxt()">Afficher mes données</button><button class="btn ghost" onclick="impTxt()">Importer le texte</button></div></div>`;
+}
+function saveCfg(e){
+  e.preventDefault();const f=new FormData(e.target);
+  CFG={owner:String(f.get('owner')).trim(),repo:String(f.get('repo')).trim(),token:String(f.get('token')).trim()};
+  lsSet(KEY_CFG,CFG);flash('Connexion enregistrée.',false);sync();render();
+}
+function forgetToken(){CFG.token='';lsSet(KEY_CFG,CFG);render()}
+function dl(){
+  const b=new Blob([JSON.stringify(S,null,2)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='data.json';
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
+}
+function expTxt(){const t=document.getElementById('dta');t.value=JSON.stringify(S);t.focus();t.select()}
+function applyImport(txt){
+  if(!ADMIN)return;
+  try{const d=JSON.parse(txt);if(!valid(d))throw 0;
+    if(!confirm('Remplacer vos données actuelles par cette sauvegarde ? Rien n’est publié tant que vous ne cliquez pas sur Publier.'))return;
+    S=d;save();tab='plan';weekStart=mondayOf(new Date());render();
+  }catch(e){alert('Sauvegarde invalide : vérifiez que vous avez copié ou choisi le bon fichier.')}
+}
+function impTxt(){applyImport(document.getElementById('dta').value)}
+function impFile(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>applyImport(String(r.result));r.readAsText(f);inp.value=''}
+
+/* ============ Fenêtre ============ */
+const dlg=document.getElementById('dlg');
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+function openDlg(html){dlg.innerHTML=html;if(!dlg.open)dlg.showModal()}
+function closeDlg(){if(dlg.open)dlg.close()}
+
+/* ============ Rendu ============ */
+function render(){
+  renderNav();
+  const v={plan:viewPlan,rec:viewRec,track:viewTrack,roles:viewRoles,data:viewData}[tab]();
+  document.getElementById('app').innerHTML=adminBar()+v+`<p class="sync">${esc(syncMsg)}</p>`;
+}
+render();
+sync();
+setInterval(sync,45000);
+setInterval(()=>{if(tab==='plan'&&!dlg.open)render()},60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
+</script>
+</body>
+</html>
