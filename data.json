@@ -3,27 +3,32 @@
     {
       "id": "r1",
       "name": "Recruteur",
-      "color": "#1F4FD1"
+      "color": "#9db6fb"
     },
     {
       "id": "r2",
       "name": "Recruteur en test",
-      "color": "#E8A317"
+      "color": "#baecfd"
     },
     {
       "id": "r3",
-      "name": "Responsable recrutement",
-      "color": "#7C3AED"
+      "name": "Chargé de recrutement",
+      "color": "#033496"
     },
     {
       "id": "r4",
-      "name": "Instructeur Academy",
+      "name": "Superviseur",
       "color": "#0E8267"
     },
     {
       "id": "r5",
-      "name": "Inactif",
-      "color": "#6B7280"
+      "name": "Directeur",
+      "color": "#ec041b"
+    },
+    {
+      "id": "uopn5c1",
+      "name": "Responsable Recrutement",
+      "color": "#f07bf9"
     }
   ],
   "recruiters": [],
