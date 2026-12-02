@@ -31,7 +31,14 @@
       "color": "#f07bf9"
     }
   ],
-  "recruiters": [],
+  "recruiters": [
+    {
+      "id": "g57jd6c",
+      "name": "Lautaro Navarra",
+      "role": "r3",
+      "note": ""
+    }
+  ],
   "sessions": [
     {
       "id": "cxmyg8q",
@@ -39,7 +46,7 @@
       "type": "Entretien",
       "date": "2026-12-03",
       "time": "20:00",
-      "rec": "",
+      "rec": "g57jd6c",
       "place": "",
       "note": ""
     }
