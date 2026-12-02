@@ -32,5 +32,16 @@
     }
   ],
   "recruiters": [],
-  "sessions": []
+  "sessions": [
+    {
+      "id": "cxmyg8q",
+      "done": false,
+      "type": "Entretien",
+      "date": "2026-12-03",
+      "time": "20:00",
+      "rec": "",
+      "place": "",
+      "note": ""
+    }
+  ]
 }
